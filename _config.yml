@@ -3,10 +3,10 @@ description: Integral Architecture, Graz University of Technology
 lang: en
 
 # Se il sito sta in una sottocartella (es. utente.github.io/integral) metti baseurl: "/integral"
-url: ""
-baseurl: ""
+url: "https://stefaniaderi.github.io"
+baseurl: "/integral-architecture"
 # Il tuo repository GitHub (utente/nome-repo). Serve a GitHub Pages; in locale evita l'errore "No repo name found".
-repository: utente/integral-architecture
+repository: stefaniaderi/integral-architecture
 
 # Scritte dell'header (una lettera per colonna, distribuite sulla larghezza)
 header_lines: ["CHAIR OF", "INTEGRAL", "ARCHITECTURE"]
