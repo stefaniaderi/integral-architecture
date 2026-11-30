@@ -1,0 +1,30 @@
+<a class="logo" href="https://www.tugraz.at" aria-label="TU Graz">
+  <img src="{{ '/assets/img/logo-tugraz.png' | relative_url }}" alt="TU Graz" width="103" height="38">
+</a>
+
+{%- comment -%} Livello fisso con fusione "difference": si inverte sopra le immagini {%- endcomment -%}
+<header class="masthead">
+  <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.header_lines | join: ' ' }}">
+    {%- for line in site.header_lines -%}
+    <span class="spread" aria-hidden="true">{% assign chars = line | split: "" %}{% for c in chars %}<span>{{ c }}</span>{% endfor %}</span>
+    {%- endfor -%}
+  </a>
+
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ site.data.labels.menu_open }}" data-label-open="{{ site.data.labels.menu_open }}" data-label-close="{{ site.data.labels.menu_close }}">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="sidemark" aria-hidden="true">
+    {%- for line in site.side_lines -%}
+    <span class="spread{% if forloop.last %} flip{% endif %}">{% assign chars = line | split: "" %}{% for c in chars %}<span>{{ c }}</span>{% endfor %}</span>
+    {%- endfor -%}
+  </div>
+</header>
+
+<nav class="menu" id="menu" hidden>
+  <ul>
+    {%- for item in site.data.navigation %}
+    <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>

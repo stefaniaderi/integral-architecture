@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="entry">
+  <header class="entry-head">
+    <h1>{{ page.title }}</h1>
+    {%- if page.contact %}
+    {%- assign L = site.data.labels %}{% assign c = page.contact %}
+    <dl class="entry-side">
+      {% if c.hours %}<div><dt>{{ L.office_hours }}</dt><dd>{{ c.hours }}</dd></div>{% endif %}
+      {% if c.email %}<div><dt>{{ L.email }}</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd></div>{% endif %}
+      {% if c.phone %}<div><dt>{{ L.phone }}</dt><dd>{{ c.phone }}</dd></div>{% endif %}
+      {% if c.address %}<div><dt>{{ L.address }}</dt><dd>{{ c.address | strip | newline_to_br }}</dd></div>{% endif %}
+    </dl>
+    {%- elsif page.meta %}
+    <dl class="entry-side">
+      {%- for m in page.meta %}
+      <div><dt>{{ m.label }}</dt><dd>{% if m.url %}<a href="{{ m.url }}">{{ m.value }}</a>{% else %}{{ m.value | newline_to_br }}{% endif %}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+  </header>
+  <div class="entry-body">
+    <div class="entry-text">
+      {%- if page.intro %}<p class="intro">{{ page.intro }}</p>{% endif %}
+      <div class="prose">{{ content }}</div>
+    </div>
+  </div>
+</article>

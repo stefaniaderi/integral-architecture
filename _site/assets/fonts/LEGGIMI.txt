@@ -1,0 +1,6 @@
+Metti qui i file del font con ESATTAMENTE questi nomi (servono .woff2; .woff opzionale):
+
+  NBAkademieStd-Regular.woff2      (testo, titoli)
+  NBAkademiePro-Medium.woff2       (header, footer, etichette)
+
+Finché mancano, il sito usa Helvetica/Arial.

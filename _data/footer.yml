@@ -1,0 +1,14 @@
+# Le quattro colonne del footer. Ogni riga è una riga di testo; "url" la rende un link.
+# Le colonne "contact: office" e "contact: address" prendono i dati da contact.md:
+# orari, email, telefono e indirizzo si modificano lì.
+- lines:
+    - text: Integral Architecture
+    - text: Graz University of Technology
+    - text: Faculty of Architecture
+- contact: office
+- contact: address
+- lines:
+    - text: Imprint
+      url: https://ia.tugraz.at/impressum.html
+    - text: Privacy policy
+      url: https://ia.tugraz.at/datenschutzerklaerung.html

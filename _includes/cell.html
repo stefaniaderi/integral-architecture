@@ -1,0 +1,18 @@
+{%- comment -%}
+  Una cella della griglia masonry.
+  Parametri: img (con src, span, alt), url (link, opzionale), title (opzionale),
+  span (opzionale: se c'è, vale più dello span dell'immagine)
+{%- endcomment -%}
+{%- assign span = include.span | default: include.img.span | default: 2 | plus: 0 -%}
+{%- if span < 1 %}{% assign span = 1 %}{% endif -%}
+{%- if span > 8 %}{% assign span = 8 %}{% endif -%}
+<div class="cell span-{{ span }}">
+  <div class="cell-inner">
+    {%- if include.url %}<a href="{{ include.url | relative_url }}">{% endif %}
+    <img src="{{ include.img.src | relative_url }}" alt="{{ include.img.alt | default: include.title | escape }}" loading="lazy" decoding="async">
+    {%- if include.title %}<p class="cell-title">{{ include.title }}</p>{% endif %}
+    {%- if include.subtitle %}<p class="cell-subtitle">{{ include.subtitle }}</p>{% endif %}
+    {%- if include.img.caption %}<p class="cell-caption">{{ include.img.caption }}</p>{% endif %}
+    {%- if include.url %}</a>{% endif %}
+  </div>
+</div>

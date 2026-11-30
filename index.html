@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home: ogni immagine di ogni post e di ogni semestre diventa una cella.
+  La larghezza (1–8 colonne) viene dal parametro "span" di ciascuna immagine.
+{%- endcomment -%}
+{%- assign entries = site.posts | concat: site.semestri | sort: "date" | reverse -%}
+<section class="masonry home-grid">
+  {%- for entry in entries -%}
+    {%- assign subtitle = nil -%}
+    {%- if entry.collection == "semestri" -%}
+      {%- assign first_meta = entry.meta | first -%}
+      {%- assign subtitle = first_meta.value -%}
+    {%- endif -%}
+    {%- for img in entry.images -%}
+      {% include cell.html img=img url=entry.url title=entry.title subtitle=subtitle %}
+    {%- endfor -%}
+  {%- endfor -%}
+</section>

@@ -1,0 +1,24 @@
+{%- assign L = site.data.labels -%}
+{%- assign contact_page = site.pages | where: "url", "/contact/" | first -%}
+{%- assign c = contact_page.contact -%}
+<footer class="site-footer">
+  {%- for col in site.data.footer %}
+  <div>
+    {%- if col.contact == "office" and c %}
+    {% if c.hours %}<span class="label">{{ L.office_hours }}</span><span>{{ c.hours }}</span>{% endif %}
+    {% if c.phone %}<span class="label">{{ L.phone }}</span><span>{{ c.phone }}</span>{% endif %}
+    {%- elsif col.contact == "address" and c %}
+    {% if c.email %}<span class="label">{{ L.email }}</span><a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+    {% if c.address %}<span class="label">{{ L.address }}</span>{% endif %}
+    {%- assign addr = c.address | strip | newline_to_br | split: "<br />" %}
+    {%- for line in addr %}
+    <span>{{ line | strip }}</span>
+    {%- endfor %}
+    {%- else %}
+    {%- for l in col.lines %}
+    {% if l.url %}<a href="{{ l.url }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ l.text }}</a>{% else %}<span>{{ l.text }}</span>{% endif %}
+    {%- endfor %}
+    {%- endif %}
+  </div>
+  {%- endfor %}
+</footer>

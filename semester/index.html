@@ -1,0 +1,15 @@
+---
+layout: default
+title: Semesters
+---
+{%- assign semestri = site.semestri | sort: "date" | reverse -%}
+<header class="entry-head list-head">
+  <h1>{{ site.data.labels.semesters }}</h1>
+</header>
+<section class="masonry">
+  {%- for s in semestri -%}
+    {%- assign cover = s.images | first -%}
+    {%- assign first_meta = s.meta | first -%}
+    {%- if cover %}{% include cell.html img=cover url=s.url title=s.title subtitle=first_meta.value span=4 %}{% endif -%}
+  {%- endfor -%}
+</section>

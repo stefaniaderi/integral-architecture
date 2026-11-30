@@ -1,0 +1,40 @@
+title: Integral Architecture – Studio Spazio Graz
+description: Integral Architecture, Graz University of Technology
+lang: en
+
+# Se il sito sta in una sottocartella (es. utente.github.io/integral) metti baseurl: "/integral"
+url: ""
+baseurl: ""
+# Il tuo repository GitHub (utente/nome-repo). Serve a GitHub Pages; in locale evita l'errore "No repo name found".
+repository: utente/integral-architecture
+
+# Scritte dell'header (una lettera per colonna, distribuite sulla larghezza)
+header_lines: ["CHAIR OF", "INTEGRAL", "ARCHITECTURE"]
+side_lines: ["STUDIO", "SPAZIO"]
+
+markdown: kramdown
+permalink: /posts/:title/
+
+collections:
+  semestri:
+    output: true
+    permalink: /semester/:name/
+  progetti:
+    output: true
+    permalink: /semester/:path/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: entry, tipo: Post }
+  - scope: { path: "", type: semestri }
+    values: { layout: entry, tipo: Semester }
+  - scope: { path: "", type: progetti }
+    values: { layout: entry, tipo: Project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
