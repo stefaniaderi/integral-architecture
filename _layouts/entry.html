@@ -23,21 +23,29 @@ layout: default
       {%- if page.intro %}<p class="intro">{{ page.intro }}</p>{% endif %}
       {%- if content != "" %}<div class="prose">{{ content }}</div>{% endif %}
     </div>
-      {%- if page.aside or page.list %}
-        <div class="entry-side">
-          {%- if page.aside %}
-          <div>
-            <h2>{{ page.aside.title }}</h2>
-            <p>{{ page.aside.text | newline_to_br }}</p>
-          </div>
-          {%- endif %}
-          {%- if page.list %}
-          <div>
-            <h2>{{ page.list.title }}</h2>
-            <ul>{% for item in page.list.items %}<li>{{ item }}</li>{% endfor %}</ul>
-          </div>
-          {%- endif %}
+          
+      {%- assign aside_title = page.aside.title | strip -%}
+      {%- assign aside_text = page.aside.text | strip -%}
+      {%- assign list_title = page.list.title | strip -%}
+      {%- assign has_aside = false -%}
+      {%- if aside_title != "" or aside_text != "" %}{% assign has_aside = true %}{% endif -%}
+      {%- assign has_list = false -%}
+      {%- if list_title != "" or page.list.items.size > 0 %}{% assign has_list = true %}{% endif -%}
+      {%- if has_aside or has_list %}
+      <div class="entry-side">
+        {%- if has_aside %}
+        <div>
+          {% if aside_title != "" %}<h2>{{ aside_title }}</h2>{% endif %}
+          {% if aside_text != "" %}<p>{{ aside_text | newline_to_br }}</p>{% endif %}
         </div>
+        {%- endif %}
+        {%- if has_list %}
+        <div>
+          {% if list_title != "" %}<h2>{{ list_title }}</h2>{% endif %}
+          <ul>{% for item in page.list.items %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+        {%- endif %}
+      </div>
       {%- endif %}
   </div>
 

@@ -15,9 +15,9 @@ list:
   items: [Kunsthaus, Murinsel, Schlossberg, Lend]
 images:
   - src: /assets/img/esempi/graz-01.jpg
-    span: 2
-  - src: /assets/img/esempi/graz-03.jpg
     span: 3
+  - src: /assets/img/esempi/graz-03.jpg
+    span: 2
 ---
 
 Curabitur eget varius odio, ut consectetur dolor. Fusce porta consectetur pellentesque. Aenean consectetur, ligula a rhoncus tristique, orci tellus porta arcu, sed fermentum ante massa ac lorem.
