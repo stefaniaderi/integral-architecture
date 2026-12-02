@@ -145,6 +145,28 @@ main { min-height: 100vh; }
 .menu-open { overflow: hidden; }
 
 /* --------------------------------------------------------------------------
+   Filigrana della home: fissa, in negativo, lettere sulla griglia a 8 colonne
+   -------------------------------------------------------------------------- */
+.watermark {
+  position: fixed;
+  top: var(--top);
+  bottom: clamp(60px, 12vh, 140px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--wm-rows, 7), minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 0 var(--pad);
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  font: 500 11px/1 var(--font-medium);
+}
+.watermark span { justify-self: start; align-self: start; }
+
+/* --------------------------------------------------------------------------
    Griglia masonry (8 colonne)
    -------------------------------------------------------------------------- */
 .masonry {

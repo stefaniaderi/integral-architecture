@@ -12,6 +12,14 @@ repository: stefaniaderi/integral-architecture
 header_lines: ["CHAIR OF", "INTEGRAL", "ARCHITECTURE"]
 side_lines: ["STUDIO", "SPAZIO"]
 
+# Scritta in filigrana, solo in home. Ogni lettera sta su una griglia di 8 colonne × "rows" righe.
+# positions: [colonna, riga] per ogni lettera, nell'ordine della parola (colonne 1–8).
+# Se una lettera non ha posizione, viene messa in automatico.
+watermark:
+  text: "RELATIONALISM"
+  rows: 7
+  positions: [[1,1],[4,1],[8,1],[2,2],[6,2],[3,3],[7,3],[1,4],[5,4],[8,5],[2,6],[4,7],[8,7]]
+
 markdown: kramdown
 permalink: /posts/:title/
 

@@ -18,3 +18,21 @@ layout: default
     {%- endfor -%}
   {%- endfor -%}
 </section>
+
+{%- comment -%} Filigrana fissa, in negativo sulle immagini: impostazioni in _config.yml → watermark {%- endcomment -%}
+{%- assign wm = site.watermark -%}
+{%- if wm.text -%}
+{%- assign letters = wm.text | split: "" -%}
+<div class="watermark" aria-hidden="true" style="--wm-rows: {{ wm.rows | default: 7 }}">
+  {%- for l in letters -%}
+    {%- assign i = forloop.index0 -%}
+    {%- assign pos = wm.positions[i] -%}
+    {%- if pos -%}
+      {%- assign c = pos[0] -%}{%- assign r = pos[1] -%}
+    {%- else -%}
+      {%- assign c = i | times: 3 | modulo: 8 | plus: 1 -%}{%- assign r = i | plus: 1 -%}
+    {%- endif -%}
+    {%- if l != " " %}<span style="grid-column: {{ c }}; grid-row: {{ r }}">{{ l }}</span>{% endif -%}
+  {%- endfor %}
+</div>
+{%- endif %}
