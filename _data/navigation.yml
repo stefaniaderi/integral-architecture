@@ -1,7 +1,4 @@
-# Voci del menu (hamburger)
+# Voci scritte per esteso in alto a destra (ora c'è solo Semesters).
+# About (con i contatti) si apre cliccando RELATIONALISM.
 - title: Semesters
   url: /semester/
-- title: About
-  url: /about/
-- title: Contact
-  url: /contact/

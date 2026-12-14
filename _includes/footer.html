@@ -1,14 +1,14 @@
 {%- assign L = site.data.labels -%}
-{%- assign contact_page = site.pages | where: "url", "/contact/" | first -%}
-{%- assign c = contact_page.contact -%}
+{%- assign c = site.data.contact -%}
+{%- assign emails = c.email | join: "," | split: "," -%}
 <footer class="site-footer">
   {%- for col in site.data.footer %}
   <div>
     {%- if col.contact == "office" and c %}
     {% if c.hours %}<span class="label">{{ L.office_hours }}</span><span>{{ c.hours }}</span>{% endif %}
-    {% if c.phone %}<span class="label">{{ L.phone }}</span><span>{{ c.phone }}</span>{% endif %}
+    {% if c.email %}<span class="label">{{ L.email }}</span>{% for m in emails %}<a href="mailto:{{ m | strip }}">{{ m | strip }}</a>{% endfor %}{% endif %}
     {%- elsif col.contact == "address" and c %}
-    {% if c.email %}<span class="label">{{ L.email }}</span><a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+    {% if c.phone %}<span class="label">{{ L.phone }}</span><span>{{ c.phone }}</span>{% endif %}
     {% if c.address %}<span class="label">{{ L.address }}</span>{% endif %}
     {%- assign addr = c.address | strip | newline_to_br | split: "<br />" %}
     {%- for line in addr %}
@@ -16,9 +16,25 @@
     {%- endfor %}
     {%- else %}
     {%- for l in col.lines %}
-    {% if l.url %}<a href="{{ l.url }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ l.text }}</a>{% else %}<span>{{ l.text }}</span>{% endif %}
+    {%- assign first = l.url | slice: 0 -%}
+    {% if l.url and first == "/" %}<a href="{{ l.url | relative_url }}">{{ l.text }}</a>
+    {%- elsif l.url %}<a href="{{ l.url }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ l.text }}</a>
+    {%- else %}<span>{{ l.text }}</span>{% endif %}
     {%- endfor %}
+    {%- endif %}
+    {%- if col.logo %}
+    {%- comment -%} logo TU Graz sotto la colonna segnata con "logo: true" in _data/footer.yml {%- endcomment -%}
+    <a class="footer-logo" href="https://www.tugraz.at" target="_blank" rel="noopener" aria-label="TU Graz">
+      <img src="{{ '/assets/img/logo-tugraz.png' | relative_url }}" alt="TU Graz" width="103" height="38">
+    </a>
     {%- endif %}
   </div>
   {%- endfor %}
+  {%- if site.watermark.text %}
+  {%- comment -%} Posto di RELATIONALISM nel footer, allineato in alto con Imprint. È invisibile:
+     serve a calcolare dove si ferma la scritta fissa (in home a fine pagina, nelle altre sempre) {%- endcomment -%}
+  <span class="footer-mark is-target" aria-hidden="true">
+    {%- include wm-letters.html -%}
+  </span>
+  {%- endif %}
 </footer>

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Filigrana RELATIONALISM (impostazioni in _config.yml → watermark, movimento in assets/js/main.js).
+  È un link alla pagina About.
+  Home: comportamento scelto con "mode". Altre pagine: ferma sullo schermo, nel punto in cui
+  a fine pagina è allineata con Imprint (il posto è segnato in _includes/footer.html).
+{%- endcomment -%}
+{%- assign wm = site.watermark -%}
+{%- if wm.text -%}
+{%- if page.url == "/" -%}{%- assign mode = wm.mode | default: "scroll" -%}{%- else -%}{%- assign mode = "static" -%}{%- endif -%}
+<a class="watermark{% if mode == "loader" or mode == "static" %} watermark--center{% endif %}" data-mode="{{ mode }}" href="{{ '/about/' | relative_url }}" aria-label="About">
+  {%- include wm-letters.html -%}
+</a>
+{%- endif %}

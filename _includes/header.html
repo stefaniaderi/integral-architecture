@@ -1,7 +1,3 @@
-<a class="logo" href="https://www.tugraz.at" aria-label="TU Graz">
-  <img src="{{ '/assets/img/logo-tugraz.png' | relative_url }}" alt="TU Graz" width="103" height="38">
-</a>
-
 {%- comment -%} Livello fisso con fusione "difference": si inverte sopra le immagini {%- endcomment -%}
 <header class="masthead">
   <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.header_lines | join: ' ' }}">
@@ -10,6 +6,16 @@
     {%- endfor -%}
   </a>
 
+  {%- comment -%} menu: le voci di _data/navigation.yml, scritte per esteso in alto a destra {%- endcomment -%}
+  <nav class="topnav">
+    {%- for item in site.data.navigation %}
+    <a class="spread-right" href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %} aria-label="{{ item.title }}">
+      {%- assign chars = item.title | upcase | split: "" -%}{%- for c in chars -%}<span aria-hidden="true">{{ c }}</span>{%- endfor -%}
+    </a>
+    {%- endfor %}
+  </nav>
+
+  {%- comment -%} su telefono al posto delle voci per esteso c'è l'hamburger {%- endcomment -%}
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ site.data.labels.menu_open }}" data-label-open="{{ site.data.labels.menu_open }}" data-label-close="{{ site.data.labels.menu_close }}">
     <span></span><span></span><span></span>
   </button>
@@ -26,5 +32,6 @@
     {%- for item in site.data.navigation %}
     <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
     {%- endfor %}
+    <li><a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about/' %} aria-current="page"{% endif %}>{{ site.data.labels.about }}</a></li>
   </ul>
 </nav>

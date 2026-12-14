@@ -1,0 +1,11 @@
+{%- comment -%} Le lettere di RELATIONALISM con la loro posizione nella composizione (_config.yml → watermark.layout) {%- endcomment -%}
+{%- assign wm = site.watermark -%}
+{%- assign letters = wm.text | split: "" -%}
+{%- assign n = 0 -%}
+{%- for l in letters -%}
+  {%- if l != " " -%}
+    {%- assign pos = wm.layout[n] -%}
+    <span aria-hidden="true" style="--x: {{ pos[0] | default: 0 }}; --y: {{ pos[1] | default: 0 }}">{{ l }}</span>
+    {%- assign n = n | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}

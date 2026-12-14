@@ -1,7 +1,6 @@
 {%- comment -%}
   Una cella della griglia masonry.
-  Parametri: img (con src, span, alt), url (link, opzionale), title (opzionale),
-  span (opzionale: se c'è, vale più dello span dell'immagine)
+  Parametri: img (con src, span, alt), url (link, opzionale), title (opzionale)
 {%- endcomment -%}
 {%- assign span = include.span | default: include.img.span | default: 2 | plus: 0 -%}
 {%- if span < 1 %}{% assign span = 1 %}{% endif -%}

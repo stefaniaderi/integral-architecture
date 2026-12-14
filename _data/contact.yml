@@ -1,0 +1,10 @@
+# Contatti: compaiono nel footer di tutte le pagine e in alto a destra nella pagina About.
+# Si modificano solo qui. Per più email, mettile una per riga con il trattino.
+hours: "Mon – Fri 9.00 – 12.00"
+email:
+  - samuele.squassabia@tugraz.at
+  - eugenio.squassabia@tugraz.at
+phone: "+43 (0) 316 873 – 6291"
+address: |
+  Lessingstraße 25/IV
+  A-8010 Graz, Austria

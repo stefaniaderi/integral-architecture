@@ -4,10 +4,22 @@ layout: default
 {%- assign L = site.data.labels -%}
 <article class="entry">
   <header class="entry-head">
+    {%- comment -%} dove sei: Semesters / semestre / tipo (i post si collegano a un semestre con "semester: ws-2025-26") {%- endcomment -%}
+    {%- assign sem = nil -%}
+    {%- if page.semester %}{% assign sem = site.semestri | where: "slug", page.semester | first %}{% endif -%}
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {%- if page.collection == "posts" and sem == nil %}
+      <a href="{{ '/' | relative_url }}">{{ L.index }}</a>
+      {%- else %}
+      <a href="{{ '/semester/' | relative_url }}">{{ L.semesters }}</a>
+      {%- endif %}
+      {%- if sem %}<span class="sep">/</span><a href="{{ sem.url | relative_url }}">{{ sem.title }}</a>{% endif %}
+      <span class="sep">/</span><span aria-current="page">{{ page.tipo }}</span>
+    </nav>
     <h1>{{ page.title }}</h1>
     <dl class="entry-side">
-      <!--div><dt>{{ L.date }}</dt><dd>{{ page.date | date: "%d.%m.%Y" }}</dd></div>
-      <div><dt>{{ L.type }}</dt><dd>{{ page.tipo }}</dd></div-->
+      <div><dt>{{ L.date }}</dt><dd>{{ page.date | date: "%d.%m.%Y" }}</dd></div>
+      <div><dt>{{ L.type }}</dt><dd>{{ page.tipo }}</dd></div>
       {%- if page.collection == "progetti" %}
         {%- assign sem = site.semestri | where: "slug", page.semester | first %}
         {%- if sem %}<div><dt>{{ L.semesters }}</dt><dd><a href="{{ sem.url | relative_url }}">{{ sem.title }}</a></dd></div>{% endif %}
@@ -23,30 +35,30 @@ layout: default
       {%- if page.intro %}<p class="intro">{{ page.intro }}</p>{% endif %}
       {%- if content != "" %}<div class="prose">{{ content }}</div>{% endif %}
     </div>
-          
-      {%- assign aside_title = page.aside.title | strip -%}
-      {%- assign aside_text = page.aside.text | strip -%}
-      {%- assign list_title = page.list.title | strip -%}
-      {%- assign has_aside = false -%}
-      {%- if aside_title != "" or aside_text != "" %}{% assign has_aside = true %}{% endif -%}
-      {%- assign has_list = false -%}
-      {%- if list_title != "" or page.list.items.size > 0 %}{% assign has_list = true %}{% endif -%}
-      {%- if has_aside or has_list %}
-      <div class="entry-side">
-        {%- if has_aside %}
-        <div>
-          {% if aside_title != "" %}<h2>{{ aside_title }}</h2>{% endif %}
-          {% if aside_text != "" %}<p>{{ aside_text | newline_to_br }}</p>{% endif %}
-        </div>
-        {%- endif %}
-        {%- if has_list %}
-        <div>
-          {% if list_title != "" %}<h2>{{ list_title }}</h2>{% endif %}
-          <ul>{% for item in page.list.items %}<li>{{ item }}</li>{% endfor %}</ul>
-        </div>
-        {%- endif %}
+    {%- comment -%} aside e list contano solo se hanno del testo: se aside è vuoto, list prende il suo posto {%- endcomment -%}
+    {%- assign aside_title = page.aside.title | strip -%}
+    {%- assign aside_text = page.aside.text | strip -%}
+    {%- assign list_title = page.list.title | strip -%}
+    {%- assign has_aside = false -%}
+    {%- if aside_title != "" or aside_text != "" %}{% assign has_aside = true %}{% endif -%}
+    {%- assign has_list = false -%}
+    {%- if list_title != "" or page.list.items.size > 0 %}{% assign has_list = true %}{% endif -%}
+    {%- if has_aside or has_list %}
+    <div class="entry-side">
+      {%- if has_aside %}
+      <div>
+        {% if aside_title != "" %}<h2>{{ aside_title }}</h2>{% endif %}
+        {% if aside_text != "" %}<p>{{ aside_text | newline_to_br }}</p>{% endif %}
       </div>
       {%- endif %}
+      {%- if has_list %}
+      <div>
+        {% if list_title != "" %}<h2>{{ list_title }}</h2>{% endif %}
+        <ul>{% for item in page.list.items %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+    {%- endif %}
   </div>
 
   {%- if page.images %}
@@ -71,5 +83,33 @@ layout: default
       </div>
     </section>
     {%- endif %}
+  {%- endif %}
+    {%- comment -%} altri contenuti, con immagine di anteprima e titolo: i più recenti tra post e semestri
+     (per i progetti: gli altri progetti dello stesso semestre). MORE = quanti mostrarne {%- endcomment -%}
+  {%- assign MORE = 4 -%}
+  {%- if page.collection == "progetti" -%}
+    {%- assign pool = site.progetti | where: "semester", page.semester | sort: "date" | reverse -%}
+  {%- else -%}
+    {%- assign pool = site.posts | concat: site.semestri | sort: "date" | reverse -%}
+  {%- endif -%}
+  {%- assign shown = 0 -%}
+  {%- capture more_cells -%}
+    {%- for d in pool -%}
+      {%- if d.url != page.url and shown < MORE -%}
+        {%- assign cover = d.images | first -%}
+        {%- if cover -%}
+          {%- assign sub = nil -%}
+          {%- if d.collection == "semestri" %}{% assign fm = d.meta | first %}{% assign sub = fm.value %}{% endif -%}
+          {% include cell.html img=cover url=d.url title=d.title subtitle=sub span=2 %}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 %}
+  <section class="more">
+    <h2 class="section-title">{{ L.more }}</h2>
+    <div class="masonry">{{ more_cells }}</div>
+  </section>
   {%- endif %}
 </article>

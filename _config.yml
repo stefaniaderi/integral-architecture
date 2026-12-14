@@ -9,17 +9,31 @@ baseurl: "/integral-architecture"
 repository: stefaniaderi/integral-architecture
 
 # Scritte dell'header (una lettera per colonna, distribuite sulla larghezza)
-header_lines: ["CHAIR OF", "INTEGRAL", "ARCHITECTURE"]
-side_lines: ["STUDIO", "SPAZIO"]
-
-# Scritta in filigrana, solo in home. Ogni lettera sta su una griglia di 8 colonne × "rows" righe.
-# positions: [colonna, riga] per ogni lettera, nell'ordine della parola (colonne 1–8).
-# Se una lettera non ha posizione, viene messa in automatico.
+header_lines: ["INTEGRAL", "ARCHITECTURE", "STUDIOSPAZIO"]
+side_lines: []
+# Scritta in filigrana. In home: al centro dello schermo, composta come in "layout", poi in 3D
+# (scroll e mouse). Nelle altre pagine: una riga ferma sotto la scritta in alto.
+# layout: [x, y] del centro di ogni lettera, in altezze di lettera, rispetto al centro dello schermo.
 watermark:
   text: "RELATIONALISM"
-  rows: 7
-  positions: [[1,1],[4,1],[8,1],[2,2],[6,2],[3,3],[7,3],[1,4],[5,4],[8,5],[2,6],[4,7],[8,7]]
-
+    # mode: "loader" = composto al centro all'apertura, poi le lettere si aprono sulla griglia e restano lì
+  #       "scroll" = composto in basso a destra, le lettere si muovono scorrendo
+  mode: "loader"
+  layout:
+    - [-1.32, -3.28]   # R
+    - [ 0.33, -3.28]   # E
+    - [-2.05, -1.69]   # L
+    - [-0.33, -1.69]   # A
+    - [ 1.41, -1.69]   # T
+    - [-1.13, -0.05]   # I
+    - [ 0.39, -0.05]   # O
+    - [ 1.97, -0.04]   # N
+    - [-0.24,  1.59]   # A
+    - [ 1.18,  1.59]   # L
+    - [-1.13,  3.26]   # I
+    - [-0.09,  3.26]   # S
+    - [ 1.32,  3.26]   # M
+    
 markdown: kramdown
 permalink: /posts/:title/
 
