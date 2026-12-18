@@ -172,32 +172,6 @@ main { min-height: 100vh; }
   will-change: transform;
 }
 
-/* alone dietro RELATIONALISM: un cerchio sfumato per lettera che sfoca e rende bianco e nero
-   l'immagine sotto (backdrop-filter), così il bianco in "difference" si legge.
-   Le posizioni le aggiorna il JavaScript (assets/js/main.js, fondo).
-   Il contenitore non deve avere opacity, filter o mix-blend-mode: bloccherebbero l'effetto */
-.wm-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 30;                                      /* stesso livello della scritta, ma prima: sta sotto */
-  pointer-events: none;
-}
-.wm-glow i {
-  --glow: calc(var(--wm-size) * 1.6);               /* diametro del cerchio: regola qui */
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--glow);
-  height: var(--glow);
-  margin: calc(var(--glow) / -2) 0 0 calc(var(--glow) / -2);
-  border-radius: 50%;
-  -webkit-backdrop-filter: grayscale(1) contrast(1);   /* bianco e nero + contrasto: regola qui */
-  backdrop-filter: grayscale(1) contrast(1);
-  -webkit-mask-image: radial-gradient(closest-side,var(--bg) 40%, transparent);   /* bordo sfumato */
-  mask-image: radial-gradient(closest-side,var(--bg) 40%, transparent);
-  will-change: transform;
-}
-
 /* versione "loader": composizione al centro dello schermo */
 .watermark--center span { left: 50%; top: 50%; }
 .wm-loader {                       /* schermo pulito dietro le lettere mentre carica */

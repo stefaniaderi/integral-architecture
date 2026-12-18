@@ -235,12 +235,12 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
 
     /* solo per EFFECT = "apri" (usa anche le regolazioni del 3d): la sfera parte aperta,
      il mouse a sinistra la chiude in basso a destra, a destra la riapre */
-  var CLOSE_AT = 0.2;      /* mouse in questo punto (0 = bordo sinistro, 1 = destro) o più a sinistra: chiusa */
-  var OPEN_AT  = 0.8;      /* mouse in questo punto o più a destra: aperta */
+  var CLOSE_AT = 0.05;      /* mouse in questo punto (0 = bordo sinistro, 1 = destro) o più a sinistra: chiusa */
+  var OPEN_AT  = 0.1;    /* mouse in questo punto o più a destra: aperta */
   var INVERT   = true;    /* true = al contrario (a destra si chiude, a sinistra si apre) */
  
   var FOCUS_IMAGES = true; /* true = col mouse al bordo della pagina le immagini della home vanno a fuoco */
-  var FOCUS_EDGE   = 0.85; /* da dove parte il "bordo": 0.95 = l'ultimo 5% della larghezza */
+  var FOCUS_EDGE   = 0.96; /* da dove parte il "bordo": 0.95 = l'ultimo 5% della larghezza */
 
   var INTRO    = true;     /* true = all'apertura la scritta è composta al centro e poi si apre nella sfera */
   var INTRO_MS = 1600;     /* durata dell'apertura nella sfera, in millisecondi */
@@ -551,30 +551,4 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
     });
   }, { threshold: REVEAL_FROM });
   for (var i = 0; i < cells.length; i++) io.observe(cells[i]);
-})();
-
-/* ---- Alone dietro RELATIONALISM: un cerchio sfumato per lettera che segue la scritta ---- */
-(function () {
-  "use strict";
-  var wm = document.querySelector(".watermark");
-  if (!wm) return;
-  var spans = wm.querySelectorAll("span");
-  var layer = document.createElement("div");
-  layer.className = "wm-glow";
-  layer.setAttribute("aria-hidden", "true");
-  var dots = Array.prototype.map.call(spans, function () {
-    return layer.appendChild(document.createElement("i"));
-  });
-  wm.parentNode.insertBefore(layer, wm);              // prima della scritta = sotto
-  function tick() {
-    var wmOp = parseFloat(getComputedStyle(wm).opacity);  // niente opacity sul contenitore: bloccherebbe il filtro
-    for (var i = 0; i < spans.length; i++) {
-      var r = spans[i].getBoundingClientRect();
-      var cs = getComputedStyle(spans[i]);
-      dots[i].style.transform = "translate(" + (r.left + r.width / 2) + "px," + (r.top + r.height / 2) + "px)";
-      dots[i].style.opacity = (cs.visibility === "hidden" || !r.width) ? 0 : cs.opacity * wmOp;
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
 })();
