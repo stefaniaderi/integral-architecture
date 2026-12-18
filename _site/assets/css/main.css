@@ -48,7 +48,9 @@ body {
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
-h1, h2, p, ul, dl, dd { margin: 0; }
+h1, h2 { margin: 0; font-size: 2rem; }
+p, ul { margin: 0; font-size: 1rem; }
+dl, dd { margin: 0; font-size: 1rem; }
 ul { padding: 0; list-style: none; }
 main { min-height: 100vh; }
 
@@ -72,7 +74,7 @@ main { min-height: 100vh; }
 .wordmark {
   margin-bottom:-50px;
   position: absolute;
-  top: 23px;
+  top: var(--pad);
   left: var(--pad);           /* stesso margine della griglia */
   width: min(410px, calc(100vw - 96px));
   display: flex;
@@ -101,9 +103,9 @@ main { min-height: 100vh; }
 .sidemark .flip { transform: rotate(180deg); }
 
 .burger {
-  display: none;               /* solo su telefono */
+  display: block;
   position: absolute;
-  top: 19px;
+  top: var(--pad);
   right: var(--pad);
   width: 26px;
   height: 18px;
@@ -132,9 +134,9 @@ main { min-height: 100vh; }
 /* menu per esteso in alto a destra, con lo stesso passo tra le lettere della scritta */
 .topnav {
   position: absolute;
-  top: 23px;
+  top: var(--pad);
   right: var(--pad);
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: flex-end;
   gap: 38px;
@@ -170,6 +172,32 @@ main { min-height: 100vh; }
   will-change: transform;
 }
 
+/* alone dietro RELATIONALISM: un cerchio sfumato per lettera che sfoca e rende bianco e nero
+   l'immagine sotto (backdrop-filter), così il bianco in "difference" si legge.
+   Le posizioni le aggiorna il JavaScript (assets/js/main.js, fondo).
+   Il contenitore non deve avere opacity, filter o mix-blend-mode: bloccherebbero l'effetto */
+.wm-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;                                      /* stesso livello della scritta, ma prima: sta sotto */
+  pointer-events: none;
+}
+.wm-glow i {
+  --glow: calc(var(--wm-size) * 1.6);               /* diametro del cerchio: regola qui */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--glow);
+  height: var(--glow);
+  margin: calc(var(--glow) / -2) 0 0 calc(var(--glow) / -2);
+  border-radius: 50%;
+  -webkit-backdrop-filter: grayscale(1) contrast(1);   /* bianco e nero + contrasto: regola qui */
+  backdrop-filter: grayscale(1) contrast(1);
+  -webkit-mask-image: radial-gradient(closest-side,var(--bg) 40%, transparent);   /* bordo sfumato */
+  mask-image: radial-gradient(closest-side,var(--bg) 40%, transparent);
+  will-change: transform;
+}
+
 /* versione "loader": composizione al centro dello schermo */
 .watermark--center span { left: 50%; top: 50%; }
 .wm-loader {                       /* schermo pulito dietro le lettere mentre carica */
@@ -197,12 +225,14 @@ main { min-height: 100vh; }
   z-index: 40;
   background: var(--bg);
   padding: var(--top) var(--pad) var(--pad);
+  text-align:right;
+
 }
 .menu[hidden] { display: none; }
-.menu ul { display: flex; flex-direction: column; gap: .15em; }
+.menu ul { display: flex; flex-direction: column; font-size: 1rem; line-height: 1; }   /* ul ha 2em dalla regola generale: qui lo riporto a 1rem */
 .menu a {
-  font-size: clamp(40px, 4.4vw, 56px);
-  line-height: 1.15;
+  font-size: clamp(2rem, 4.4vw, 2rem) !important;
+  line-height: 1;
 }
 .menu a:hover, .menu a[aria-current] { color: var(--muted); }
 .menu-open { overflow: hidden; }
@@ -237,30 +267,31 @@ main { min-height: 100vh; }
 
 
 .cell img { width: 100%; height: auto; background: #d9d9d9; }
-.cell-title { margin-top: 14px; font-size: 11px; line-height: 1.6; font-weight: 500}
+.cell-title { margin-top: 14px; font-size: 0.7rem; line-height: 1.6; font-weight: 500}
 .cell-subtitle { font-size: 11px; line-height: 1.6; color: var(--muted); }
 .cell-caption { margin-top: 6px; font: 500 12px/1.3 var(--font-medium); color: var(--muted); }
 .cell a { display: block; }
 .cell a:hover .cell-title { color: var(--muted); }
 .cell a img { transition: 0.3s ease-in-out; }
-.cell a:hover img { opacity: 1;  filter: blur(0px); }
+.cell a:hover img { opacity: 1; }
 
-/* effetto sfocato → nitido: solo nella griglia della home e solo con il mouse */
+/* foto della home in bianco e nero e chiare, a colori al passaggio del mouse. Solo desktop:
+   da telefono restano a colori (regola .cell img più sotto) */
 @media (hover: hover) and (pointer: fine) {
   .home-grid .cell a img {
-    opacity: .5;
-    filter: blur(20px);
-    transition: opacity 0.2s ease-in-out, filter 0.3s ease-in-out;
+    -webkit-filter: grayscale(1) contrast(.2) brightness(1.75);
+    filter: grayscale(1) contrast(.2) brightness(1.75);
+    transition: -webkit-filter 0.3s ease-in-out, filter 0.3s ease-in-out;
   }
-  .home-grid .cell a:hover img { opacity: .88; filter: blur(0); }
-  .wm-end .home-grid .cell a img { filter: blur(0); opacity: .88; }        /* in fondo, a logo composto: a fuoco */
+  .home-grid .cell a:hover img { -webkit-filter: none; filter: none; }
+  .wm-end .home-grid .cell a img { -webkit-filter: none; filter: none; }        /* in fondo, a logo composto: a colori */
 }
 
 /* EFFECT "apri" con FOCUS_IMAGES: le immagini vanno a fuoco mentre la sfera si chiude.
    --focus va da 0 (sfocate) a 1 (a fuoco) e lo aggiorna il JavaScript */
 /* EFFECT "apri" con FOCUS_IMAGES: col mouse al bordo della pagina tutte le immagini vanno a fuoco */
 @media (hover: hover) and (pointer: fine) {
-  .wm-focus.wm-sharp .home-grid .cell a img { filter: blur(0); opacity: .88; }
+  .wm-focus.wm-sharp .home-grid .cell a img { -webkit-filter: none; filter: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -284,8 +315,8 @@ main { min-height: 100vh; }
 .entry-head h1 {
   grid-column: 1 / 6;
   font-weight: 400;
-  font-size: clamp(36px, 4.4vw, 36px);
-  line-height: 1.08;
+  font-size: 1.5rem;
+  line-height: 1;
   letter-spacing: -.01em;
 }
 /* Colonna laterale: dati in alto (dl) e colonnine sotto la riga usano la stessa classe,
@@ -297,9 +328,10 @@ main { min-height: 100vh; }
   gap: 18px var(--gap);
   align-content: start;
   padding-top: 8px;
-  font: 500 12px/1.3 var(--font-medium);
+  font: 500 1rem var(--font-medium);
 }
 .entry-side h2 { font: inherit; }
+.entry-side dt, .entry-side dd { font-size: 0.7rem; }
 .entry-side dt,
 .entry-side p,
 .entry-side ul { color: var(--muted); }
@@ -323,7 +355,7 @@ main { min-height: 100vh; }
 .crumbs {
   grid-column: 1 / -1;
   margin-bottom: 20px;
-  font: 500 12px/1.3 var(--font-medium);
+  font: 500 0.7rem/1.3 var(--font-medium);
   color: var(--muted);
 }
 .crumbs a:hover { color: var(--fg); }
@@ -366,7 +398,7 @@ main { min-height: 100vh; }
   grid-template-columns: repeat(8, minmax(0, 1fr));   /* stessa griglia a 8 colonne delle immagini */
   column-gap: var(--pad);
   margin-top: clamp(120px, 20vw, 280px);
-  padding: 23px var(--pad) 50px;
+  padding: 23px var(--pad) var(--pad);
   font: 500 12px/1.2 var(--font-medium);
 }
 /* posizione di ogni blocco sulle 8 colonne: grid-column: colonna di inizio / colonna di fine + 1 */
@@ -408,6 +440,7 @@ main { min-height: 100vh; }
   .site-footer div { white-space: nowrap; }             /* "Privacy policy" su una riga */
   /* RELATIONALISM nell'angolo in basso a destra del footer */
   .site-footer {
+    align-content: end;
     position: relative;
     min-height: calc(6.06 * .72 * var(--wm-size) + 2 * var(--pad));   /* il footer è sempre alto almeno quanto la scritta */
   }
@@ -444,15 +477,13 @@ main { min-height: 100vh; }
   :root { --cols: 1; --top: 200px; }
   .masonry .cell { grid-column: 1 / -1; }
   .wordmark { width: calc(100vw - 110px); }
-  .topnav { display: none; }                       /* su telefono: hamburger */
-  .burger { display: block; }
   .menu ul { gap: .25em; }
-  .entry-head h1 { font-size: clamp(32px, 9vw, 40px); }
+  .entry-head h1 { font-size: 1.5rem; }
   .intro { font-size: 19px; }
   .more .masonry { --cols: 2; }                     /* altri contenuti: due per riga */
   .more .masonry .cell { grid-column: span 1; }
-  .more .cell-title, .more .cell-subtitle { font-size: 14px; line-height: 1.4; }
-  .cell img {opacity: 1; filter:blur(0px)}
+  .more .cell-title, .more .cell-subtitle { font-size: 0.7rem; line-height: 1.4; }
+  .cell img { opacity: 1; -webkit-filter: none; filter: none; }
   .site-footer { grid-template-columns: 1fr; }     /* footer in una colonna: le email stanno su una riga */
   .spread-right span, .spread-right span:last-child { width: auto; margin-left: .4em; }
   .spread-right span:first-child { margin-left: 0; }

@@ -552,3 +552,29 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
   }, { threshold: REVEAL_FROM });
   for (var i = 0; i < cells.length; i++) io.observe(cells[i]);
 })();
+
+/* ---- Alone dietro RELATIONALISM: un cerchio sfumato per lettera che segue la scritta ---- */
+(function () {
+  "use strict";
+  var wm = document.querySelector(".watermark");
+  if (!wm) return;
+  var spans = wm.querySelectorAll("span");
+  var layer = document.createElement("div");
+  layer.className = "wm-glow";
+  layer.setAttribute("aria-hidden", "true");
+  var dots = Array.prototype.map.call(spans, function () {
+    return layer.appendChild(document.createElement("i"));
+  });
+  wm.parentNode.insertBefore(layer, wm);              // prima della scritta = sotto
+  function tick() {
+    var wmOp = parseFloat(getComputedStyle(wm).opacity);  // niente opacity sul contenitore: bloccherebbe il filtro
+    for (var i = 0; i < spans.length; i++) {
+      var r = spans[i].getBoundingClientRect();
+      var cs = getComputedStyle(spans[i]);
+      dots[i].style.transform = "translate(" + (r.left + r.width / 2) + "px," + (r.top + r.height / 2) + "px)";
+      dots[i].style.opacity = (cs.visibility === "hidden" || !r.width) ? 0 : cs.opacity * wmOp;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
