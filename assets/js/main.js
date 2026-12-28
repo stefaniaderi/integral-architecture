@@ -216,7 +216,7 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
 
   var EFFECT   = "apri"; /* "griglia" oppure "3d" oppure "apri" */
 
-  var HOLD     = 1000;   /* ms dello schermo del loader all'apertura */
+  var HOLD     = 500;   /* ms dello schermo del loader all'apertura */
   var EXPAND   = 0.8;    /* scorrimento per aprirsi (sulla griglia o sulla sfera), in altezze di finestra */
   var END      = 1;      /* scorrimento prima della fine pagina in cui si ricompongono in basso a destra */
   var ONCE     = false;   /* true = il loader si vede una volta per sessione */
@@ -225,7 +225,7 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
   var FROM_GRID = true;  /* true = in cima le lettere sono già sulla griglia; false = in cima composte al centro */
 
   /* solo per EFFECT = "3d" */
-  var RADIUS      = 40;   /* raggio della sfera, in altezze di lettera */
+  var RADIUS      = 30;   /* raggio della sfera, in altezze di lettera */
   var DEPTH       = 1;     /* profondità della sfera: 1 = sfera, 2 = più profonda, 0.5 = più piatta */
   var BASE        = 0.35;  /* profondità già presente in cima (il mouse muove le lettere anche prima di scorrere) */
   var PERSPECTIVE = 10000;  /* px: più alto = camera più "isometrica" */
@@ -242,10 +242,10 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
   var FOCUS_IMAGES = true; /* true = col mouse al bordo della pagina le immagini della home vanno a fuoco */
   var FOCUS_EDGE   = 0.96; /* da dove parte il "bordo": 0.95 = l'ultimo 5% della larghezza */
 
-  var INTRO    = true;     /* true = all'apertura la scritta è composta al centro e poi si apre nella sfera */
+  var INTRO    = false;     /* true = all'apertura la scritta è composta al centro e poi si apre nella sfera */
   var INTRO_MS = 1600;     /* durata dell'apertura nella sfera, in millisecondi */
 
-  var IMAGES_AFTER = 1000; /* ms dopo l'inizio dell'apertura in cui compaiono le immagini (0 = insieme alla sfera) */
+  var IMAGES_AFTER = 0; /* ms dopo l'inizio dell'apertura in cui compaiono le immagini (0 = insieme alla sfera) */
   var STAGGER      = 200;    /* ms tra un'immagine e la successiva (0 = tutte insieme, es. 80 = una alla volta) */
 
   var is3d = EFFECT === "3d" || EFFECT === "apri";
@@ -403,6 +403,7 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
         var y2 = it.sy * cb - z1 * sb, z2 = it.sy * sb + z1 * cb;
         if (ki < 1) { x1 = it.x0 + (x1 - it.x0) * ki; y2 = it.y0 + (y2 - it.y0) * ki; z2 *= ki; }   /* dalla composizione alla sfera */
         x1 += (it.x2 - x1) * g; y2 += (it.y2 - y2) * g; z2 *= 1 - g;
+        y2 += it.corr || 0;   /* spinta in giù se sale sotto l'header (vedi clampTop) */
         it.el.style.transform = "translate3d(" + x1.toFixed(1) + "px," + y2.toFixed(1) + "px," + z2.toFixed(1) + "px) translate(-50%, -50%)";
       });
       return;
@@ -418,8 +419,27 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
       var x1 = x * ca + z * sa, z1 = -x * sa + z * ca;                 /* rotazione orizzontale */
       var y2 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;                /* rotazione verticale */
       x1 += (it.x2 - x1) * f; y2 += (it.y2 - y2) * f; z2 *= 1 - f; sc += (1 - sc) * f;   /* in fondo: piatte nell'angolo */
-      it.el.style.transform = "translate3d(" + x1.toFixed(1) + "px," + y2.toFixed(1) + "px," + z2.toFixed(1) + "px) translate(-50%, -50%) scale(" + sc.toFixed(3) + ")";
+      y2 += it.corr || 0;   /* spinta in giù se sale sotto l'header (vedi clampTop) */
+        it.el.style.transform = "translate3d(" + x1.toFixed(1) + "px," + y2.toFixed(1) + "px," + z2.toFixed(1) + "px) translate(-50%, -50%) scale(" + sc.toFixed(3) + ")";
     });
+  }
+
+  /* l'altezza massima delle lettere: un margine (--pad) sotto il fondo dell'header.
+     Misuriamo ogni lettera e, se sale sopra questo limite, la spingiamo in giù di quanto basta */
+  function clampTop() {
+    var wmEl = document.querySelector(".masthead .wordmark");
+    if (!wmEl) return false;
+    var limit = wmEl.getBoundingClientRect().bottom + parseFloat(getComputedStyle(wmEl).left);
+    var moved = false;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var corr = it.corr || 0;
+      var top = it.el.getBoundingClientRect().top - corr;   /* posizione senza la correzione di questo fotogramma */
+      var need = Math.max(0, limit - top);
+      if (Math.abs(need - corr) > .5) moved = true;
+      it.corr = need;
+    }
+    return moved;
   }
 
   var running = false;
@@ -433,8 +453,9 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
      om += (ot - om) * INERTIA;
     if (introStart !== null && io < 1) io = Math.min(1, (t - introStart) / INTRO_MS);
     draw();
+    var moved = clampTop();
     var still = Math.abs(ty - ry) < .01 && Math.abs(tx - rx) < .01 && Math.abs(ot - om) < .001 && (introStart === null || io >= 1);
-    if (still && (mouse || reduce)) { running = false; return; }
+    if (still && !moved && (mouse || reduce)) { running = false; return; }
     requestAnimationFrame(frame);
   }
   function kick() { if (is3d && !running) { running = true; requestAnimationFrame(frame); } }
@@ -531,7 +552,7 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
 /* ---------- Home: le immagini compaiono allo scroll ---------- */
 (function () {
   var REVEAL      = true;  /* true = le immagini compaiono quando entrano nello schermo */
-  var REVEAL_GAP  = 1000;    /* ms tra immagini che entrano insieme (0 = tutte insieme) */
+  var REVEAL_GAP  = 0;       /* ms tra immagini che entrano insieme (0 = tutte insieme) */
   var REVEAL_FROM = 0.2;   /* quanto dell'immagine deve essere visibile perché compaia (0.1 = 10%) */
 
   var cells = document.querySelectorAll(".home-grid .cell");

@@ -1,5 +1,7 @@
 {%- assign L = site.data.labels -%}
-{%- assign c = site.data.contact -%}
+{%- comment -%} i dati di contatto stanno nel front matter di contact.md {%- endcomment -%}
+{%- assign contact_page = site.pages | where: "url", "/contact/" | first -%}
+{%- assign c = contact_page.contact -%}
 {%- assign emails = c.email | join: "," | split: "," -%}
 <footer class="site-footer">
   {%- for col in site.data.footer %}
@@ -9,6 +11,7 @@
     {% if c.email %}<span class="label">{{ L.email }}</span>{% for m in emails %}<a href="mailto:{{ m | strip }}">{{ m | strip }}</a>{% endfor %}{% endif %}
     {%- elsif col.contact == "address" and c %}
     {% if c.phone %}<span class="label">{{ L.phone }}</span><span>{{ c.phone }}</span>{% endif %}
+    {% if c.fax %}<span class="label">{{ L.fax }}</span><span>{{ c.fax }}</span>{% endif %}
     {% if c.address %}<span class="label">{{ L.address }}</span>{% endif %}
     {%- assign addr = c.address | strip | newline_to_br | split: "<br />" %}
     {%- for line in addr %}

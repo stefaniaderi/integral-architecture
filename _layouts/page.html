@@ -4,12 +4,15 @@ layout: default
 <article class="entry">
   <header class="entry-head">
     <h1>{{ page.title }}</h1>
-    {%- if page.url contains "/about/" and site.data.contact %}
-    {%- assign L = site.data.labels %}{% assign c = site.data.contact %}{% assign emails = c.email | join: "," | split: "," %}
+    {%- assign contact_page = site.pages | where: "url", "/contact/" | first %}
+    {%- assign c = contact_page.contact %}
+    {%- if page.url contains "/about/" and c %}
+    {%- assign L = site.data.labels %}{% assign emails = c.email | join: "," | split: "," %}
     <dl class="entry-side">
       {% if c.hours %}<div><dt>{{ L.office_hours }}</dt><dd>{{ c.hours }}</dd></div>{% endif %}
       {% if c.email %}<div><dt>{{ L.email }}</dt><dd>{% for m in emails %}<a href="mailto:{{ m | strip }}">{{ m | strip }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>{% endif %}
       {% if c.phone %}<div><dt>{{ L.phone }}</dt><dd>{{ c.phone }}</dd></div>{% endif %}
+      {% if c.fax %}<div><dt>{{ L.fax }}</dt><dd>{{ c.fax }}</dd></div>{% endif %}
       {% if c.address %}<div><dt>{{ L.address }}</dt><dd>{{ c.address | strip | newline_to_br }}</dd></div>{% endif %}
     </dl>
     {%- elsif page.meta %}
