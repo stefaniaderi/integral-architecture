@@ -474,6 +474,7 @@ html.wm-end .watermark { opacity: 1; }   /* …al 100% col mouse su una foto, o 
   .more .cell-title, .more .cell-subtitle { font-size: 0.7rem; line-height: 1.4; }
   .cell img { opacity: 1; -webkit-filter: none; filter: none; }
   .site-footer { grid-template-columns: 1fr; }     /* footer in una colonna: le email stanno su una riga */
+  .footer-mark { display: none; }                /* su telefono niente RELATIONALISM nel footer: non lascia spazio sotto */
   .spread-right span, .spread-right span:last-child { width: auto; margin-left: .4em; }
   .spread-right span:first-child { margin-left: 0; }
   /* su telefono la scritta fissa coprirebbe il testo: la nascondiamo */
