@@ -11,7 +11,6 @@
     {% if c.email %}<span class="label">{{ L.email }}</span>{% for m in emails %}<a href="mailto:{{ m | strip }}">{{ m | strip }}</a>{% endfor %}{% endif %}
     {%- elsif col.contact == "address" and c %}
     {% if c.phone %}<span class="label">{{ L.phone }}</span><span>{{ c.phone }}</span>{% endif %}
-    {% if c.fax %}<span class="label">{{ L.fax }}</span><span>{{ c.fax }}</span>{% endif %}
     {% if c.address %}<span class="label">{{ L.address }}</span>{% endif %}
     {%- assign addr = c.address | strip | newline_to_br | split: "<br />" %}
     {%- for line in addr %}

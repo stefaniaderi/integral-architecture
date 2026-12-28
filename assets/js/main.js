@@ -573,3 +573,30 @@ var WM_END_Y = 0;    /* px verso il basso (negativo = verso l'alto) */
   }, { threshold: REVEAL_FROM });
   for (var i = 0; i < cells.length; i++) io.observe(cells[i]);
 })();
+
+/* ---- Home: passando su una foto, si evidenziano le altre foto dello stesso post ---- */
+(function () {
+  "use strict";
+  var grid = document.querySelector(".home-grid");
+  if (!grid) return;
+  var current = null;
+  function clear() {
+    if (current === null) return;
+    var old = grid.querySelectorAll(".cell.is-same");
+    for (var i = 0; i < old.length; i++) old[i].classList.remove("is-same");
+    current = null;
+  }
+  grid.addEventListener("mouseover", function (e) {
+    var cell = e.target.closest ? e.target.closest(".cell") : null;
+    var post = cell && cell.getAttribute("data-post");
+    if (post === current) return;
+    clear();
+    if (!post) return;
+    current = post;
+    var same = grid.querySelectorAll(".cell[data-post]");
+    for (var i = 0; i < same.length; i++) {
+      if (same[i].getAttribute("data-post") === post) same[i].classList.add("is-same");
+    }
+  });
+  grid.addEventListener("mouseleave", clear);
+})();

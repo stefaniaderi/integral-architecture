@@ -86,7 +86,7 @@ main { min-height: 100vh; }
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr)) .75em;   /* ultima casella uguale in tutte le righe */
 }
-.wordmark .spread:nth-child(3) { font-family: var(--font); font-weight: 400; }  /* STUDIOSPAZIO più leggero */
+.wordmark .spread:nth-child(3) { font-family: var(--font-medium); font-weight: 500; }  /* STUDIOSPAZIO in medium, come le altre righe */
 .wordmark .spread-wide {     /* RELATIONALISM (13 lettere) con lo stesso passo delle righe sopra */
   grid-template-columns: repeat(12, calc((100% - .7em) / 11)) max-content;
 }
@@ -157,7 +157,11 @@ main { min-height: 100vh; }
   mix-blend-mode: difference;
   pointer-events: none;
   font: 400 var(--wm-size)/1 var(--font);
+  opacity: .5;                                      /* più trasparente… */
+  transition: opacity .3s ease-in-out;
 }
+body:has(.home-grid .cell:hover) .watermark,
+html.wm-end .watermark { opacity: 1; }   /* …al 100% col mouse su una foto, o quando la scritta è composta in basso (wm-end) */
 .watermark span {
   pointer-events: auto;                             /* le lettere sono un link ad About */
   cursor: pointer;
@@ -249,16 +253,26 @@ main { min-height: 100vh; }
 .cell a img { transition: 0.3s ease-in-out; }
 .cell a:hover img { opacity: 1; }
 
-/* foto della home in bianco e nero e chiare, a colori al passaggio del mouse. Solo desktop:
-   da telefono restano a colori (regola .cell img più sotto) */
+/* home, solo desktop: le foto restano a colori. Al passaggio del mouse su una foto tutto il
+   resto va in grigio scuro opaco all'80%, e la foto sotto il mouse resta com'è con un leggero zoom */
 @media (hover: hover) and (pointer: fine) {
-  .home-grid .cell a img {
-    -webkit-filter: grayscale(1) contrast(.2) brightness(1.75);
-    filter: grayscale(1) contrast(.2) brightness(1.75);
-    transition: -webkit-filter 0.3s ease-in-out, filter 0.3s ease-in-out;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(38, 38, 38, .8);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;                                     /* sopra la griglia, sotto la foto sotto il mouse */
+    transition: opacity .3s ease-in-out;
   }
-  .home-grid .cell a:hover img { -webkit-filter: none; filter: none; }
-  .wm-end .home-grid .cell a img { -webkit-filter: none; filter: none; }        /* in fondo, a logo composto: a colori */
+  body:has(.home-grid .cell:hover)::before { opacity: 1; }
+  .home-grid .cell { position: relative; }
+  .home-grid .cell:hover { z-index: 2; }            /* la foto sotto il mouse sta sopra il velo */
+  .home-grid .cell.is-same { z-index: 2; }          /* le altre foto dello stesso post restano sopra il velo */
+  .home-grid .cell a { overflow: hidden; }
+  .home-grid .cell a img { transition: transform .4s ease-in-out; }
+  .home-grid .cell a:hover img { transform: scale(1.04); }
 }
 
 /* EFFECT "apri" con FOCUS_IMAGES: le immagini vanno a fuoco mentre la sfera si chiude.

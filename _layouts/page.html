@@ -12,7 +12,6 @@ layout: default
       {% if c.hours %}<div><dt>{{ L.office_hours }}</dt><dd>{{ c.hours }}</dd></div>{% endif %}
       {% if c.email %}<div><dt>{{ L.email }}</dt><dd>{% for m in emails %}<a href="mailto:{{ m | strip }}">{{ m | strip }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>{% endif %}
       {% if c.phone %}<div><dt>{{ L.phone }}</dt><dd>{{ c.phone }}</dd></div>{% endif %}
-      {% if c.fax %}<div><dt>{{ L.fax }}</dt><dd>{{ c.fax }}</dd></div>{% endif %}
       {% if c.address %}<div><dt>{{ L.address }}</dt><dd>{{ c.address | strip | newline_to_br }}</dd></div>{% endif %}
     </dl>
     {%- elsif page.meta %}

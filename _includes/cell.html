@@ -5,7 +5,7 @@
 {%- assign span = include.span | default: include.img.span | default: 2 | plus: 0 -%}
 {%- if span < 1 %}{% assign span = 1 %}{% endif -%}
 {%- if span > 8 %}{% assign span = 8 %}{% endif -%}
-<div class="cell span-{{ span }}">
+<div class="cell span-{{ span }}"{% if include.url %} data-post="{{ include.url }}"{% endif %}>
   <div class="cell-inner">
     {%- if include.url %}<a href="{{ include.url | relative_url }}">{% endif %}
     <img src="{{ include.img.src | relative_url }}" alt="{{ include.img.alt | default: include.title | escape }}" loading="lazy" decoding="async">
