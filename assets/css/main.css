@@ -270,6 +270,7 @@ html.wm-end .watermark { opacity: 1; }   /* …al 100% col mouse su una foto, o 
   .home-grid .cell { position: relative; }
   .home-grid .cell:hover { z-index: 2; }            /* la foto sotto il mouse sta sopra il velo */
   .home-grid .cell.is-same { z-index: 2; }          /* le altre foto dello stesso post restano sopra il velo */
+  .home-grid .cell.is-same .cell-title { color: #fff; }   /* titoli del post in evidenza: bianchi */
   .home-grid .cell a { overflow: hidden; }
   .home-grid .cell a img { transition: transform .4s ease-in-out; }
   .home-grid .cell a:hover img { transform: scale(1.04); }
